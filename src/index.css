@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* === DARK MODE (DEFAULT) === */
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #0a0a12;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --card-bg: rgba(15, 15, 26, 0.8);
+}
+
+/* === LIGHT MODE === */
+html.light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: rgba(30, 41, 59, 0.1);
+  --card-bg: rgba(255, 255, 255, 0.8);
+}
+
+/* === GLOBAL BODY STYLES === */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366f1, #8b5cf6);
+  border-radius: 4px;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366f1, #8b5cf6);
+}
+
+/* === SMOOTH SCROLL === */
+html {
+  scroll-behavior: smooth;
+}
+
+/* === ANIMATED GRADIENT TEXT === */
+@keyframes gradientLoop {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+.animate-gradient-loop {
+  background-size: 200% auto;
+  animation: gradientLoop 4s linear infinite;
+}
+
+/* === GLOBAL TEXT COLORS === */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+/* === GLOBAL LINKS === */
+a {
+  color: var(--text-primary);
+}
+
+a:hover {
+  color: #6366f1;
+}
+
+/* === DEFAULT DARK MODE ON BODY === */
+body:not(.light) {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
